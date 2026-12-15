@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MOM Dataset</title>
+  <title>MOM Dataset | Malaria Microscopy Benchmark</title>
+  <meta name="description" content="A benchmark dataset for malaria microscopy models: 8,185 expert-annotated Plasmodium falciparum blood smear images in five categories." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MOM Dataset: Mahidol Oxford Malaria Microscopy Benchmark" />
+  <meta property="og:description" content="A benchmark dataset for malaria microscopy models: 8,185 expert-annotated Plasmodium falciparum blood smear images in five categories." />
+  <meta property="og:url" content="https://slphyx.github.io/MOM-dataset/" />
+  <meta property="og:image" content="https://slphyx.github.io/MOM-dataset/mom-logo.png.png" />
   <style>
     :root {
       --blue: #1f4e79;
@@ -175,9 +181,50 @@
       border-radius: 6px;
       color: var(--blue);
     }
+    a { color: var(--blue); }
+    a:focus-visible { outline: 3px solid #f0b429; outline-offset: 3px; }
+    img { max-width: 100%; }
+    .lead { font-size: 18px; }
+    .alt { background: var(--light-blue); }
+    nav { background: white; border-bottom: 1px solid var(--border); }
+    nav .container { display: flex; flex-wrap: wrap; gap: 4px 22px; padding-top: 8px; padding-bottom: 8px; }
+    nav a { padding: 8px 0; text-decoration: none; font-weight: 700; font-size: 15px; }
+    nav a:hover { text-decoration: underline; }
+    .bars { margin: 0; padding: 0; list-style: none; }
+    .bars li { display: grid; grid-template-columns: 180px minmax(0, 1fr) 60px; gap: 14px; align-items: center; padding: 9px 0; }
+    .bars .track { height: 22px; background: var(--light-blue); border-radius: 6px; overflow: hidden; }
+    .bars .fill { display: block; height: 100%; background: var(--accent); }
+    .bars .drug .fill { background: #7b3f98; }
+    .bars .count { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 10px; }
+    .key span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; background: var(--accent); }
+    .key .drug::before { background: #7b3f98; }
+    .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .app { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+    .app img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left center; border-bottom: 1px solid var(--border); }
+    .app .body { display: flex; flex-direction: column; flex: 1; padding: 22px; }
+    .app .btn { align-self: flex-start; margin-top: auto; background: var(--blue); color: white; }
+    .app .btn:hover { background: #163a5a; }
+    .specs { margin: 0; }
+    .specs div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+    .specs div:last-child { border-bottom: 0; }
+    .specs dt { font-weight: 700; color: var(--blue); }
+    .specs dd { margin: 0; }
+    .steps { margin: 0; padding-left: 20px; }
+    .steps li { margin-bottom: 10px; }
     @media (max-width: 860px) {
-      .hero, .split, .grid, .stats { grid-template-columns: 1fr; }
+      .hero, .split, .grid { grid-template-columns: minmax(0, 1fr); }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       h1 { font-size: 34px; }
+      header { padding: 40px 0; }
+      section { padding: 40px 0; }
+    }
+    @media (max-width: 520px) {
+      .stat { padding: 18px 8px; }
+      .stat .num { font-size: 22px; white-space: nowrap; }
+      .bars li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+      .bars .track { grid-column: 1 / -1; grid-row: 2; }
+      .specs div { grid-template-columns: minmax(0, 1fr); gap: 0; }
     }
   </style>
 </head>
@@ -189,73 +236,131 @@
         <h1>MOM Dataset</h1>
         <div class="subtitle">The Mahidol Oxford Malaria Microscopy Benchmark Dataset — a proposed standardised and well-annotated dataset for malaria image analysis.</div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#about">About the dataset</a>
-          <a class="btn btn-secondary" href="#download">Download & citation</a>
+          <a class="btn btn-primary" href="#projects">View projects</a>
+          <a class="btn btn-secondary" href="#data">View data</a>
         </div>
       </div>
       <div class="logo-card">
-        <img src="https://slphyx.github.io/MOM-dataset/mom-logo.png.png" alt="MOM Dataset logo" />
-        <div class="small" style="margin-top:10px; color: rgba(255,255,255,0.92);"></div>
+        <img src="mom-logo.png.png" alt="MOM Dataset logo: a microscope and a magnifying glass over a blood smear slide" width="923" height="833" style="height:auto" />
       </div>
     </div>
   </header>
 
+  <nav aria-label="Page sections">
+    <div class="container">
+      <a href="#about">About</a>
+      <a href="#data">Data</a>
+      <a href="#projects">Projects</a>
+      <a href="#methods">Methods</a>
+      <a href="#download">Access and citation</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
   <section id="about">
     <div class="container">
       <h2>About</h2>
-      <p class="lead">The MOM Dataset is designed as a benchmark resource for malaria microscopy research. The aim is to support reproducible development and evaluation of AI models for parasite detection, parasite counting, and stage classification.</p>
-      <div class="grid">
-        <div class="card">
-          <h3>Why this matters</h3>
-          <p>Current malaria image research often lacks a standard dataset, standard annotation protocol, and standard evaluation method.</p>
-        </div>
-        <div class="card">
-          <h3>Initial focus</h3>
-          <p>The first version is planned around <em>Plasmodium falciparum</em> thin blood smear microscopy images with instance-level annotations.</p>
-        </div>
-        <div class="card">
-          <h3>Intended use</h3>
-          <p>The dataset can support benchmarking of AI approaches across parasite detection, parasite counting, and stage classification tasks.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <h2>Planned dataset summary</h2>
+      <p class="lead">The MOM Dataset is a benchmark for developing, testing, and comparing computer vision models on malaria microscopy images. It supports a broad range of applications in malaria research, computational microscopy, and artificial intelligence.</p>
+      <p class="lead">Most existing public datasets focus on parasite detection or stage classification. MOM also includes morphological changes associated with antimalarial drug exposure, so models can be evaluated on drug-induced phenotypes as well as parasite stages.</p>
       <div class="stats">
-        <div class="stat"><div class="num">~1,000</div><div class="label">Microscopy images</div></div>
-        <div class="stat"><div class="num">1</div><div class="label">Initial species focus</div></div>
-        <div class="stat"><div class="num">3+</div><div class="label">AI tasks supported</div></div>
-        <div class="stat"><div class="num">3-way</div><div class="label">Train / val / test split</div></div>
+        <div class="stat"><div class="num">8,185</div><div class="label">Annotated images</div></div>
+        <div class="stat"><div class="num">5</div><div class="label">Annotation categories</div></div>
+        <div class="stat"><div class="num">2</div><div class="label">Drug-exposure phenotypes</div></div>
+        <div class="stat"><div class="num">1920 × 1200</div><div class="label">Original pixel resolution</div></div>
+      </div>
+      <div class="split" style="margin-top:18px">
+        <div class="card">
+          <h3>Applications</h3>
+          <ul>
+            <li>Benchmarking of computer vision algorithms</li>
+            <li>Parasite detection</li>
+            <li>Developmental stage classification</li>
+            <li>Recognition of drug-induced morphological phenotypes</li>
+            <li>Microscopy education</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Aims</h3>
+          <ul>
+            <li>Facilitate reproducible research</li>
+            <li>Promote the development of robust computational tools</li>
+            <li>Provide a reference resource for future studies of parasite morphology and antimalarial drug responses</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="container split">
-      <div>
-        <h2>Annotation structure</h2>
-        <div class="card">
-          <p>Each microscopy image may contain multiple parasite instances. Each parasite can be annotated with:</p>
-          <ul>
-            <li>Bounding box</li>
-            <li>Stage label</li>
-            <li>Morphology-related features</li>
-            <li>Expert validation</li>
-          </ul>
-        </div>
+  <section id="data" class="alt">
+    <div class="container">
+      <h2>Data</h2>
+      <p class="lead">Every image contains at least one annotated parasite, marked with a bounding box and a single class label.</p>
+      <div class="card">
+        <h3>Images per category</h3>
+        <div class="key small"><span>Untreated parasite stages</span><span class="drug">Drug-exposed parasites</span></div>
+        <ul class="bars">
+          <li><span>Ring stage</span><span class="track"><span class="fill" style="width:98.5%"></span></span><span class="count">1,724</span></li>
+          <li><span>Trophozoite stage</span><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="count">1,750</span></li>
+          <li><span>Schizont stage</span><span class="track"><span class="fill" style="width:99.5%"></span></span><span class="count">1,741</span></li>
+          <li class="drug"><span>Artesunate-exposed</span><span class="track"><span class="fill" style="width:85.5%"></span></span><span class="count">1,497</span></li>
+          <li class="drug"><span>Quinine-exposed</span><span class="track"><span class="fill" style="width:84.2%"></span></span><span class="count">1,473</span></li>
+        </ul>
       </div>
-      <div>
-        <h2>Evaluation protocol</h2>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2>Projects</h2>
+      <p class="lead">Two web applications use the MOM Dataset, one for image analysis and one for training. Both open in your browser.</p>
+      <div class="grid two">
+        <article class="card app">
+          <img src="images/plasmosight.jpg" alt="Blood smear image in which Plasmosight has boxed one infected cell and labelled it QN, for quinine, with a score of 0.87" loading="lazy" />
+          <div class="body">
+            <h3>Plasmosight</h3>
+            <p>Upload a blood smear image and an AI model marks the parasites it finds, then reports their stage or signs of artesunate or quinine exposure. Available in Thai and English.</p>
+            <p class="small">Results are preliminary and should be confirmed by qualified laboratory staff.</p>
+            <a class="btn" href="https://moru.shinyapps.io/Plasmosight/" target="_blank" rel="noopener">Open Plasmosight</a>
+          </div>
+        </article>
+        <article class="card app">
+          <img src="images/mom-learn.jpg" alt="MOM-Learn quiz screen asking the learner to classify the cell inside a red box" loading="lazy" />
+          <div class="body">
+            <h3>MOM-Learn</h3>
+            <p>An interactive training site for students and laboratory staff. Browse the morphology atlas, classify cells in a quiz, check your answer against the expert label, and track your progress.</p>
+            <a class="btn" href="https://maemod-moru-mom-learn-shiny.share.connect.posit.cloud/" target="_blank" rel="noopener">Open MOM-Learn</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="methods" class="alt">
+    <div class="container">
+      <h2>Methods</h2>
+      <p class="lead">Images come from controlled <em>in vitro</em> drug exposure experiments and archived clinical blood smear slides.</p>
+      <div class="split">
         <div class="card">
-          <p>To reduce data leakage and improve reliability, the benchmark design should include:</p>
-          <ul>
-            <li>Training, validation, and independent test sets</li>
-            <li>Slide-level or patient-level separation</li>
-            <li>Clear task definitions and reporting standards</li>
-          </ul>
+          <h3>Workflow</h3>
+          <ol class="steps">
+            <li><strong>Prepare.</strong> Thin blood smears were fixed with methanol and stained with Giemsa.</li>
+            <li><strong>Capture.</strong> Multiple fields were photographed per slide under a 100× oil immersion objective.</li>
+            <li><strong>Select.</strong> Blurred, poorly stained, duplicated, or ambiguous images were excluded.</li>
+            <li><strong>Annotate.</strong> Experienced microscopists, with WWARN-certified level 1 competency, labelled each parasite in Label Studio.</li>
+            <li><strong>Review.</strong> Annotations were independently reviewed, and disagreements were resolved by consensus.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Technical details</h3>
+          <dl class="specs">
+            <div><dt>Species</dt><dd><em>Plasmodium falciparum</em></dd></div>
+            <div><dt>Microscope</dt><dd>Olympus BX40</dd></div>
+            <div><dt>Camera</dt><dd>ZEISS AxioCam ICc 3</dd></div>
+            <div><dt>Annotations</dt><dd>YOLO object detection format, one file per image</dd></div>
+            <div><dt>Metadata</dt><dd>Image identifier and annotation category</dd></div>
+            <div><dt>Processing</dt><dd>No resizing, enhancement, colour normalisation, or augmentation</dd></div>
+            <div><dt>Ethics</dt><dd>Approved by the Ethics Committee of the Faculty of Tropical Medicine, Mahidol University (TMEC-24-079). All data were anonymised.</dd></div>
+          </dl>
         </div>
       </div>
     </div>
@@ -263,39 +368,37 @@
 
   <section id="download">
     <div class="container">
-      <h2>Download, license, and citation</h2>
+      <h2>Access and citation</h2>
       <div class="grid">
         <div class="card">
-          <h3>Repository</h3>
-
-          <p><a href="#">github.com/slphyx/MOM-dataset</a></p>
+          <h3>Access</h3>
+          <p>The archived dataset and its DOI will be linked here on release. Until then, follow the <a href="https://github.com/slphyx/MOM-dataset">GitHub repository</a>.</p>
         </div>
         <div class="card">
           <h3>Data license</h3>
-          <p><strong>CC BY 4.0</strong> for images, annotations, and associated metadata.</p>
+          <p><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> for images, annotations, and associated metadata. You may share and adapt the data, including commercially, with attribution.</p>
         </div>
         <div class="card">
           <h3>Citation</h3>
-          <p>XXXX et al. The MOM Dataset</p>
+          <p>The Mahidol Oxford Malaria Microscopy (MOM) Benchmark Dataset. Manuscript in preparation. The full citation will be added on publication.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section>
+  <section id="contact" class="alt">
     <div class="container">
       <h2>Contact</h2>
       <div class="card">
-        <p><strong>Project:</strong> MOM Dataset</p>
-        <p><strong>Institution:</strong> Faculty of Tropical Medicine, Mahidol University</p>
-        <p><strong>Email:</strong> nok@tropmedres.ac</p>
+        <p>For questions, collaboration, or data-related enquiries, contact <strong>Prof. Kesinee Chotivanich</strong>, Faculty of Tropical Medicine, Mahidol University.</p>
+        <p><a href="mailto:nok@tropmedres.ac">nok@tropmedres.ac</a></p>
       </div>
     </div>
   </section>
 
   <footer>
     <div class="container">
-      <p>© MOM Dataset project.</p>
+      <p>© MOM Dataset project. This research was funded by the Wellcome Trust [Grant number: 315982/Z/24/1].</p>
     </div>
   </footer>
 </body>
